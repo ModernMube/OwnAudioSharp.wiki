@@ -1,6 +1,6 @@
 # OwnAudio FX - Effect Processing Guide
 
-This guide explains how to use built-in and external effects with the OwnAudio API after initialization (see the main API documentation for initialization details).
+This guide explains how to use built-in and external effects with the OwnAudio API after initialization ([see the main API documentation for initialization details](https://github.com/ModernMube/OwnAudioSharp/wiki/OwnAudio-first-steps)).
 
 ## Basic Effect Usage
 
