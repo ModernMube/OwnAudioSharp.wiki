@@ -1,60 +1,60 @@
-# OwnAudio API - Fejlesztői Dokumentáció
+# OwnAudio API - Developer Documentation
 
-## Bevezető
+## Introduction
 
-Az OwnAudio API egy könnyen használható interfészt biztosít hangfájlok kezeléséhez és lejátszásához különböző platformokon. Az API a háttérben natív hangrendszerekkel kommunikál, és magas szintű absztrakciót nyújt a fejlesztőknek.
+The OwnAudio API provides an easy-to-use interface for handling and playing audio files across different platforms. The API communicates with native audio systems in the background and offers a high-level abstraction for developers.
 
-## Rendszerkövetelmények
+## System Requirements
 
-Az OwnAudio API működéséhez a következő külső függőségek szükségesek:
-- **PortAudio** (19-es verzió)
-- **FFmpeg library** (7-es verzió)
+The OwnAudio API requires the following external dependencies:
+- **PortAudio** (version 19)
+- **FFmpeg library** (version 7)
 
-## Telepítés és Beállítás
+## Installation and Setup
 
-1. **Függőségek elérhetősége**:
-   - A fordítás után a futtatható fájl mappájában egy `LIB` könyvtárban megtalálhatók az adott rendszerhez szükséges függőségek tömörített formában.
-   - **Fontos**: Használat előtt a szükséges fájlokat ki kell csomagolni a `LIB` könyvtárba.
-   - Ha a program nem találja a rendszerben a szükséges függőségeket, akkor ebben a `LIB` mappában keresi azokat. Ha itt sem találja, hibaüzenetet fog megjeleníteni.
+1. **Accessing Dependencies**:
+   - After compilation, the necessary dependencies for your system can be found in a compressed file within the `LIB` directory of the executable's folder.
+   - **Important**: Before use, the required files must be extracted to the `LIB` directory.
+   - If the program cannot find the necessary dependencies in the system, it will look for them in this `LIB` folder. If they are not extracted and cannot be found there either, the program will display an error message.
 
-## Az API használata
+## Using the API
 
-### 1. Az OwnAudio inicializálása
+### 1. Initializing OwnAudio
 
-Több lehetőség van az inicializálásra:
+There are several options for initialization:
 
 ```csharp
-// Alapértelmezett beállításokkal
+// With default settings
 OwnAudio.Initialize();
 
-// Megadott natív API használata
+// Using a specified native API
 OwnAudio.Initialize(OwnAudioEngine.EngineHostType.ASIO);
 
-// Saját könyvtár használata a külső függőségekhez és adott API kiválasztása
+// Using a custom directory for external dependencies and selecting a specific API
 OwnAudio.Initialize(@"C:\ffmpeg\", OwnAudioEngine.EngineHostType.ASIO);
 ```
 
-**Tipp**: Ha nem tudjuk, milyen audio API-t lehet az adott rendszeren használni, használjuk a következő beállítást:
+**Tip**: If you don't know which audio API can be used on the current system, use the following setting:
 
 ```csharp
 OwnAudio.Initialize(OwnAudioEngine.EngineHostType.None);
 ```
 
-Ebben az esetben a rendszer alapértelmezett API-ja lesz használva.
+In this case, the system's default API will be used.
 
-### 2. Bemeneti és kimeneti eszközök lekérdezése
+### 2. Querying Input and Output Devices
 
-Az elérhető eszközök listájának megszerzése:
+To get a list of available devices:
 
 ```csharp
-// Kimeneti eszközök lekérdezése
+// Query output devices
 IReadOnlyCollection<AudioDevice> outDevices = OwnAudio.OutputDevices;
 foreach(AudioDevice outItem in outDevices)
 {
     Console.WriteLine(outItem.Name);  
 }
 
-// Bemeneti eszközök lekérdezése
+// Query input devices
 IReadOnlyCollection<AudioDevice> inDevices = OwnAudio.InputDevices;
 foreach(AudioDevice inItem in inDevices)
 {
@@ -62,12 +62,12 @@ foreach(AudioDevice inItem in inDevices)
 }
 ```
 
-### 3. Bemeneti és kimeneti beállítások konfigurálása
+### 3. Configuring Input and Output Settings
 
-Létrehozhatunk egyéni konfigurációt vagy használhatjuk az alapértelmezett beállításokat:
+You can create custom configurations or use default settings:
 
 ```csharp
-// Kimeneti beállítások
+// Output settings
 AudioEngineOutputOptions audioEngineOptions = new AudioEngineOutputOptions(
     device: OwnAudio.DefaultOutputDevice,
     channels: OwnAudioEngine.EngineChannels.Stereo,
@@ -75,7 +75,7 @@ AudioEngineOutputOptions audioEngineOptions = new AudioEngineOutputOptions(
     latency: OwnAudio.DefaultOutputDevice.DefaultHighOutputLatency
 );
 
-// Bemeneti beállítások
+// Input settings
 AudioEngineInputOptions audioInputOptions = new AudioEngineInputOptions(
     device: OwnAudio.DefaultInputDevice,
     channels: OwnAudioEngine.EngineChannels.Mono,
@@ -84,37 +84,37 @@ AudioEngineInputOptions audioInputOptions = new AudioEngineInputOptions(
 );
 ```
 
-### 4. A SourceManager konfigurálása
+### 4. Configuring the SourceManager
 
-A SourceManager az OwnAudio API központi komponense, amely kezeli a hang lejátszását és feldolgozását:
+The SourceManager is the central component of the OwnAudio API that handles audio playback and processing:
 
 ```csharp
-// SourceManager beállítása
+// Setting up SourceManager
 SourceManager.OutputEngineOptions = audioEngineOptions;
 SourceManager.InputEngineOptions = audioInputOptions;
 SourceManager.EngineFramesPerBuffer = 512;
 
-// SourceManager példány megszerzése
+// Getting a SourceManager instance
 var sourceManager = SourceManager.Instance;
 
-// Eseménykezelők hozzáadása
+// Adding event handlers
 sourceManager.StateChanged += OnStateChanged;
 sourceManager.PositionChanged += OnPositionChanged;
 
-// Hangfájl hozzáadása és lejátszása
+// Adding and playing an audio file
 sourceManager.AddOutputSource(AudioFile);
 sourceManager.Play();
 ```
 
-## Eseménykezelés
+## Event Handling
 
-Az OwnAudio API több eseményt is biztosít a lejátszás állapotának nyomon követésére:
+The OwnAudio API provides several events to track playback status:
 
-- **StateChanged**: Akkor aktiválódik, amikor a lejátszás állapota megváltozik (pl. lejátszás, szünet, leállítás).
-- **PositionChanged**: Akkor aktiválódik, amikor a lejátszási pozíció megváltozik.
+- **StateChanged**: Activates when the playback state changes (e.g., playing, paused, stopped).
+- **PositionChanged**: Activates when the playback position changes.
 
-## Összefoglalás
+## Summary
 
-Az OwnAudio API egy erőteljes és rugalmas megoldást kínál hangfájlok kezelésére és lejátszására különböző platformokon. Az API használata egyszerű, és lehetőséget nyújt a fejlesztőknek a hangrendszer részletes beállítására is.
+The OwnAudio API offers a powerful and flexible solution for handling and playing audio files across different platforms. The API is easy to use and allows developers to configure the audio system in detail.
 
-Jó programozást!!
+Happy coding!
