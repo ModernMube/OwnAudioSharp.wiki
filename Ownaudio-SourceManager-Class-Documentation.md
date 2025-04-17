@@ -1,4 +1,4 @@
-# SourceManager Documentation
+# Ownaudio SourceManager Class Documentation
 
 ## Overview
 
