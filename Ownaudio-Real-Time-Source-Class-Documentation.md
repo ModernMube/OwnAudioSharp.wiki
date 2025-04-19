@@ -61,12 +61,8 @@ public SourceSound(int inputDataChannels = 1)
 | Property | Type | Description |
 |----------|------|-------------|
 | `Duration` | `TimeSpan` | Gets the total duration of the audio source (always `TimeSpan.Zero` for real-time sources) |
-| `Position` | `TimeSpan` | Gets the current playback position of the audio source |
 | `State` | `SourceState` | Gets the current state of the audio source (Idle, Playing, Paused, Buffering) |
-| `IsSeeking` | `bool` | Gets or sets a value indicating whether a seek operation is in progress (seeking is a no-op for real-time streams) |
 | `Volume` | `float` | Gets or sets the playback volume multiplier (range: 0.0 to 1.0) |
-| `Pitch` | `double` | Gets or sets the playback pitch adjustment (0 means no change) |
-| `Tempo` | `double` | Gets or sets the playback tempo adjustment (0 means no change) |
 | `CustomSampleProcessor` | `SampleProcessorBase?` | Gets or sets a custom sample processor that can modify audio samples in real time |
 | `Logger` | `ILogger?` | Gets or sets an optional logger for diagnostic output |
 | `SourceSampleData` | `ConcurrentQueue<float[]>` | Gets the queue that holds submitted audio sample arrays for processing |
@@ -101,15 +97,6 @@ Changes the playback state of the source. This method is called automatically by
 
 - `state`: The desired state (Idle, Playing, or Paused)
 
-### Seek
-
-```csharp
-public void Seek(TimeSpan position)
-```
-
-Seeks to the specified position in the audio source. Note that this is a no-op for real-time streams.
-
-- `position`: The target playback position
 
 ### Dispose
 
