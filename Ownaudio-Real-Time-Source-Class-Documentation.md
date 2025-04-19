@@ -22,8 +22,8 @@ The `SourceSound` class provides functionality for real-time audio streaming, al
 // Get the singleton instance of SourceManager
 var manager = SourceManager.Instance;
 
-// Create a input real-time source
-SourceSound source = manager.AddRealTimeSource(initialVolume: 0.4f);
+// Create a real-time input source with 40% volume, mono channel.
+SourceSound source = manager.AddRealTimeSource(initialVolume: 0.4f, dataChannels: 1);
 
 // Start playback through the manager
 manager.Play();
