@@ -36,7 +36,7 @@ bool success = OwnAudio.Initialize("/path/to/librarypath", OwnAudioEngine.Engine
 |----------|------|-------------|
 | `IsFFmpegInitialized` | `bool` | Indicates whether FFmpeg has been successfully initialized |
 | `IsPortAudioInitialized` | `bool` | Indicates whether PortAudio has been successfully initialized |
-| `FFmpegPath` | `string?` | The path to FFmpeg native libraries |
+| `LibraryPath` | `string?` | The path to FFmpeg and Portaudio native libraries |
 | `PortAudioPath` | `string?` | The path to the PortAudio native library |
 | `HostID` | `int` | The API ID of the selected audio system |
 
@@ -55,7 +55,7 @@ bool success = OwnAudio.Initialize("/path/to/librarypath", OwnAudioEngine.Engine
 |--------|-------------|
 | `Initialize()` | Initializes OwnAudio with system default settings |
 | `Initialize(OwnAudioEngine.EngineHostType hostType)` | Initializes OwnAudio with a specific host API type |
-| `Initialize(string? ffmpegPath, OwnAudioEngine.EngineHostType hostType = OwnAudioEngine.EngineHostType.None)` | Initializes OwnAudio with a custom FFmpeg path and optional host type |
+| `Initialize(string? libraryPath, OwnAudioEngine.EngineHostType hostType = OwnAudioEngine.EngineHostType.None)` | Initializes OwnAudio with a custom FFmpeg and Portaudio path and optional host type |
 | `Free()` | Terminates processes and frees memory used by PortAudio |
 
 ## Host API Types
