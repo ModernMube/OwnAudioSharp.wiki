@@ -25,7 +25,7 @@ bool success = OwnAudio.Initialize(OwnAudioEngine.EngineHostType.WASAPI);
 bool success = OwnAudio.Initialize("/path/to/librarypath");
 
 // Method 4: Initialize with both custom FFmpeg and Portaudio path and host API
-bool success = OwnAudio.Initialize("/path/to/library", OwnAudioEngine.EngineHostType.ASIO);
+bool success = OwnAudio.Initialize("/path/to/librarypath", OwnAudioEngine.EngineHostType.ASIO);
 ```
 
 ## Public Properties
