@@ -4,18 +4,50 @@
 
 The OwnAudio API provides an easy-to-use interface for handling and playing audio files across different platforms. The API communicates with native audio systems in the background and offers a high-level abstraction for developers.
 
-## System Requirements
+## Optional dependencies: Portaudio and FFmpeg
 
-The OwnAudio API requires the following external dependencies:
-- **PortAudio** (version 19)
-- **FFmpeg library** (version 7)
+By default, our code includes **Miniaudio**, which is ready to use for all systems, so you can get started right away!
 
-## Installation and Setup
+If you want to use **Portaudio** and **FFmpeg** on certain platforms for extended functionality, you can configure them as follows:
 
-1. **Accessing Dependencies**:
-   - After compilation, the necessary dependencies for your system can be found in a compressed file within the `LIB` directory of the executable's folder.
-   - **Important**: Before use, the required files must be extracted to the `LIB` directory.
-   - If the program cannot find the necessary dependencies in the system, it will look for them in this `LIB` folder. If they are not extracted and cannot be found there either, the program will display an error message.
+### Windows
+
+1. Grab the **FFmpeg 6** files and extract them to a folder.
+
+2. Copy the **Portaudio 2** DLL file to the same folder.
+
+3. When you initialize `OwnAudio` in your code, just point to the folder path.
+
+### Linux
+
+1. Use Synaptic package manager (or your distribution's equivalent) to install `portaudio19-dev` (this usually provides Portaudio v2) and `ffmpeg` (version 6 or compatible).
+* For example, on Debian/Ubuntu based systems:
+
+```bash
+sudo apt update
+sudo apt install portaudio19-dev ffmpeg
+
+```
+(Note: Package names may vary slightly depending on your Linux distribution. Make sure you get libraries compatible with FFmpeg version 6.)
+
+2. `OwnAudio` is smart and will automatically find and use them if they are installed systemwide.
+
+### macOS
+
+1. Launch the terminal and use Homebrew:
+
+```bash
+brew install portaudio
+brew install ffmpeg@6
+
+```
+2. After installation, the code will automatically detect and prioritize Portaudio and FFmpeg.
+
+### Android and iOS
+
+* Good news! **Miniaudio** works out of the box on Android and iOS. These platforms don't require any additional steps to handle audio.
+
+---
 
 ## Using the API
 
