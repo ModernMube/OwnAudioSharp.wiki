@@ -135,12 +135,12 @@ sourceManager.Play();
 
 ```csharp
 // Add multiple sources
-await sourceManager.AddOutputSource("path/to/music.mp3");
-await sourceManager.AddOutputSource("path/to/vocals.mp3");
+await sourceManager.AddOutputSource("path/to/music.mp3", "Track1");
+await sourceManager.AddOutputSource("path/to/vocals.mp3", "Track2");
 
 // Adjust volumes for each source
-sourceManager.SetVolume(0, 0.8f);  // Music at 80% volume
-sourceManager.SetVolume(1, 1.0f);  // Vocals at 100% volume
+sourceManager[Track1].Volume(0.8f);  // Music at 80% volume
+sourceManager[Track2].Volume(1.0f);  // Vocals at 100% volume
 
 // Play the mixed audio
 sourceManager.Play();
@@ -154,10 +154,10 @@ SourceManager.InputEngineOptions.Device = OwnAudio.DefaultInputDevice;
 SourceManager.InputEngineOptions.Channels = OwnAudioEngine.EngineChannels.Stereo;
 
 // Add input source with volume
-await sourceManager.AddInputSource(0.7f);  // Input at 70% volume
+await sourceManager.AddInputSource(0.7f, "InputTrack");  // Input at 70% volume
 
 // Add background music
-await sourceManager.AddOutputSource("path/to/backing_track.mp3");
+await sourceManager.AddOutputSource("path/to/backing_track.mp3", "MusicTrack");
 
 // Play and record to file
 sourceManager.Play("output_recording.wav", 16);  // 16-bit recording
@@ -167,13 +167,13 @@ sourceManager.Play("output_recording.wav", 16);  // 16-bit recording
 
 ```csharp
 // Add a source
-await sourceManager.AddOutputSource("path/to/audio.mp3");
+await sourceManager.AddOutputSource("path/to/audio.mp3", "Trackname");
 
 // Adjust pitch (semitones)
-sourceManager.SetPitch(0, 2.0);  // Raise pitch by 2 semitones
+sourceManager[Trackname].Pitch(2.0f);  // Raise pitch by 2 semitones
 
 // Adjust tempo (percentage)
-sourceManager.SetTempo(0, 1.2);  // Increase tempo by 20%
+sourceManager[Trackname].Tempo(1.2f);  // Increase tempo by 20%
 
 // Play the modified audio
 sourceManager.Play();
